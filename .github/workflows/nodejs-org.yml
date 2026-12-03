@@ -34,8 +34,6 @@ jobs:
         run: |
           set -euo pipefail
 
-          INPUT_VERSION="${{ inputs.version }}"
-
           if [ -n "${INPUT_VERSION}" ]; then
             TAG="${INPUT_VERSION}"
           elif [ "${GITHUB_REF_TYPE}" = "tag" ]; then
@@ -52,6 +50,7 @@ jobs:
 
           printf 'tag=%s\n' "${TAG}" >> "${GITHUB_OUTPUT}"
         env:
+          INPUT_VERSION: ${{ inputs.version }}
           GH_TOKEN: ${{ github.token }}
 
       - name: Set up fork and branch
